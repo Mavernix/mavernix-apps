@@ -1,0 +1,2 @@
+qt6-qtmultimedia-devel
+qt6-qtbase-devel
