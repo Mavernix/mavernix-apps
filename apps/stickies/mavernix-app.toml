@@ -1,0 +1,15 @@
+# How Stickies shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Stickies"
+summary = "Notes on your desktop"
+category = "Productivity"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Small coloured notes that stay on the desktop. Roll one up with a double-click on its bar; notes can float and be translucent.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-stickies"
+desktop_entry = "share/applications/mavernix-stickies.desktop"
