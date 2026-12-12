@@ -13,3 +13,5 @@ It takes its look from the Sea Lion theme, and is offered only while that theme 
 
 command = "bin/mavernix-ical"
 desktop_entry = "share/applications/mavernix-ical.desktop"
+
+screenshots = ["ical.png"]

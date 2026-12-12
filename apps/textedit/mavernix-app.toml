@@ -13,6 +13,9 @@ Rich text, plain text, RTF, Word, OpenDocument and HTML, with a format bar, a ru
 TextEdit takes its look from the Sea Lion theme: it is offered only while that theme is installed.
 """
 
+# Picture attached to the release, from docs/screenshots/.
+screenshots = ["textedit.png"]
+
 # Inside the bundle (textedit-x86_64.tar.gz): the program to start, and the
 # desktop entry that puts it in the app grid and the dock.
 command = "bin/mavernix-textedit"

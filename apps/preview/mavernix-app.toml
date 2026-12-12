@@ -13,3 +13,5 @@ It takes its look from the Sea Lion theme, and is offered only while that theme 
 
 command = "bin/mavernix-preview"
 desktop_entry = "share/applications/mavernix-preview.desktop"
+
+screenshots = ["preview.png"]
