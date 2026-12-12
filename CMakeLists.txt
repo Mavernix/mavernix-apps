@@ -5,6 +5,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
+# A program that copies some of Qt's data into itself (a "copy relocation", what
+# the linker does for plain code that reads a Qt variable such as
+# QSpinBox::staticMetaObject) is refused by a newer Qt that marks that data as
+# not copyable: built on Fedora 44 (Qt 6.11), it would not start on Qt 6.12.
+# So: position-independent executables, and every access to Qt's data through
+# the GOT.
+include(CheckPIESupported)
+check_pie_supported()
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag(-mno-direct-extern-access HAVE_NO_DIRECT_EXTERN_ACCESS)
+if(HAVE_NO_DIRECT_EXTERN_ACCESS)
+    add_compile_options(-mno-direct-extern-access)
+endif()
 
 # The top-bar menu and "Hide Others" reach Wayland through Qt's private headers.
 # A program that uses them only runs on the exact Qt it was built with, so
