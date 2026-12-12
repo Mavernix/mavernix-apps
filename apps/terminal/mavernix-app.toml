@@ -1,0 +1,15 @@
+# How Terminal shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Terminal"
+summary = "A terminal window"
+category = "Utilities"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+A terminal with profiles, tabs and the usual keys. It brings libvterm along.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-terminal"
+desktop_entry = "share/applications/mavernix-terminal.desktop"
