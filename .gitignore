@@ -1,0 +1,11 @@
+build/
+*.new
+*.orig
+# Apple's files stay out of the repository.
+apple-art/
+*.icns
+*.car
+*.dmg
+*.iso
+*.ttc
+*.dfont
