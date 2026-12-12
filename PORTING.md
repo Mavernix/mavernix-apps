@@ -32,9 +32,12 @@ A program that uses Qt's private headers only runs on the exact Qt it was built 
 
 `tools/smoke-test` builds nothing: it takes the bundles `packaging/make-bundle` wrote, installs them with Mavernix's own App Store back end from a GitHub of our own (`tools/test-store-install.py`), and starts each under a virtual display in a Fedora 44 container with Sea Lion mounted, then screenshots it. Last run: all ten installed and ran, and ran on Arch's Qt 6.12 too. Not tested: a real desktop session (menus in the panel, the dock, Mission Control), real mail accounts, sound.
 
+## Release
+
+Decided: this is one repository, and Mavernix's store reads it as its `apps_repository` (`feat(app-store)` in the Mavernix repository): one release holds `apps.toml`, a bundle for each app and the pictures. `packaging/make-release` makes that; `.github/workflows/release.yml` runs it on a tag.
+
 ## Open questions
 
-- **Distribution.** The store installs one repository as one app (its name, its release's tag, `NAME-x86_64.tar.gz`). This repository holds many apps, so it needs either a release repository per app that CI publishes to, or the store learning to read a list of apps from one repository, as it does for extensions (`mavernix-extensions`).
 - **Licence and authors.** Settled: TJDownchurch wrote the apps and agreed to GPL-3.0-or-later with attribution (README, each app's `developer`). Source files still lack SPDX headers.
-- **Designs.** The apps still offer Mountain Lion, Snow Leopard and Mojave designs and a design picker (`Design.conf`, "All Apps…" in the Look menu). Only Sea Lion's look will remain; the picker goes.
+- **Designs.** The Design menu now offers Mavericks, Mojave and "Same as the Desktop"; the Mountain Lion and Snow Leopard designs and "All Apps…" are gone. The Mojave design is drawn by the apps themselves for now, not read from the Mojave theme.
 - **Offered only with the theme.** A key in `mavernix-app.toml` such as `requires_theme = "sea-lion"` and the store honouring it.
