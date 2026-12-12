@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Builds what a release of one app attaches for the Mavernix App Store, into OUT:
+#
+#   APP-x86_64.tar.gz   the program, in a folder named APP/ (bin/, share/)
+#   mavernix-app.toml   the store listing, and the files it names
+#
+# APP is a folder of apps/ (textedit, ...). Run it in Fedora 44, the oldest system
+# Mavernix supports: a program built against an older glibc and Qt also runs on
+# newer ones. From the source folder:
+#
+#   podman run --rm -v "$PWD:/src:ro" -v "$PWD/out:/out" \
+#       registry.fedoraproject.org/fedora:44 /src/packaging/make-bundle textedit /out
+#
+# Nothing here fetches anything but Fedora's packages. Mavernix brings Qt 6 and
+# Python 3; an app that needs more puts it into its bundle (see its folder's
+# packaging/ if it has one).
+set -euo pipefail
+
+app=${1:?usage: make-bundle APP OUT}
+out=${2:?usage: make-bundle APP OUT}
+source=$(cd "$(dirname "$0")/.." && pwd)
+[[ -f "$source/apps/$app/mavernix-app.toml" ]] || { echo "make-bundle: apps/$app/mavernix-app.toml is missing" >&2; exit 1; }
+
+# Build tools, and what each app needs at build time. Qt's private headers are
+# for the apps' top-bar menus and for reading Word files.
+packages=(gcc-c++ cmake ninja-build pkgconf-pkg-config qt6-qtbase-devel qt6-qtbase-private-devel wayland-devel)
+[[ -f "$source/apps/$app/build-packages.txt" ]] && mapfile -t -O "${#packages[@]}" packages < "$source/apps/$app/build-packages.txt"
+dnf install -y --setopt=install_weak_deps=False "${packages[@]}"
+
+work=$(mktemp -d)
+bundle="$work/$app"
+
+cmake -S "$source" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_INSTALL_PREFIX=$bundle" \
+    "-DMAVERNIX_APPS=$app"
+cmake --build "$work/build"
+cmake --install "$work/build" --strip
+
+mkdir -p "$out"
+tar --create --gzip --file "$out/$app-x86_64.tar.gz" --directory "$work" --owner=0 --group=0 "$app"
+cp "$source/apps/$app/mavernix-app.toml" "$out/"
+rm -rf "$work"
+ls -l "$out"

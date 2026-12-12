@@ -1,0 +1,25 @@
+# Every push and pull request: no Apple files in the repository, and every app
+# builds as its release bundle does (packaging/make-bundle, in Fedora 44).
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  no-apple-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tools/check-no-apple-files.sh
+
+  bundle:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:44
+    strategy:
+      matrix:
+        app: [textedit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: packaging/make-bundle ${{ matrix.app }} out

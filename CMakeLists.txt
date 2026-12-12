@@ -10,7 +10,8 @@ find_package(Qt6 6.2 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt6 QUIET COMPONENTS DBus GuiPrivate Svg)
 find_package(PkgConfig QUIET)
 
-option(BUILD_TEXTEDIT "TextEdit" ON)
+# The apps to build: a folder of apps/ each. packaging/make-bundle builds one.
+set(MAVERNIX_APPS "textedit" CACHE STRING "Which apps to build, as a ;-separated list of folders of apps/")
 
 include(GNUInstallDirs)
 add_subdirectory(style)
@@ -26,6 +27,6 @@ function(mavernix_app target)
     install(TARGETS ${target} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 endfunction()
 
-if(BUILD_TEXTEDIT)
-    add_subdirectory(apps/textedit)
-endif()
+foreach(app IN LISTS MAVERNIX_APPS)
+    add_subdirectory(apps/${app})
+endforeach()
