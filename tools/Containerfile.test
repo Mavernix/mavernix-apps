@@ -1,0 +1,8 @@
+# What it takes to run the apps' bundles with a virtual display, for tools/smoke-test:
+#   podman build -t mavernix-apps-test -f tools/Containerfile.test tools
+# It brings Qt's runtime and a screenshot tool, not the build tools, and not
+# libvterm or poppler: the bundles carry their own.
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf install -y --setopt=install_weak_deps=False qt6-qtbase-gui qt6-qtbase qt6-qtmultimedia qt6-qtsvg qt6-qtimageformats \
+    xorg-x11-server-Xvfb ImageMagick python3 dejavu-sans-fonts fontconfig mesa-dri-drivers mesa-libEGL libxkbcommon-x11 \
+    xcb-util-cursor xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm && dnf clean all

@@ -10,8 +10,7 @@ The apps were written against another fork of Mavernix and drew Apple's pictures
 
 | App | State |
 |---|---|
-| TextEdit | builds and runs here; bundle builds in Fedora 44; no private Qt API any more |
-| others | imported; see the test log |
+| TextEdit, Activity Monitor, Font Book, Stickies, Notes, iCal, Mail, Terminal, QuickTime Player, Preview | imported; each installs through the store's back end, starts in Fedora 44 and on Qt 6.12, and shows its window (tools/smoke-test) |
 | iTunes | held back: its Cider support starts and kills Cider (`pkill -f -i cider`), runs Xvfb and rewrites Cider's launchers (`--take-over-cider`). It comes back as a player that only talks to a Cider that is already running |
 | Finder, Messages, Zen theme | not part of this repository: Finder replaces Nautilus and sets portals, Messages and the Zen theme are separate projects |
 
@@ -28,6 +27,10 @@ A program that uses Qt's private headers only runs on the exact Qt it was built 
 
 - Word and OpenDocument files: `style/src/Zip.cpp`, a small zip reader and writer on zlib, tested against Python's `zipfile` (`tests/test_zip.cpp`).
 - The top-bar menu and Hide Others (`WaylandAppMenu`, `WaylandToplevels`) need the Wayland surface, which Qt only hands out through a private header. They are off unless built with `-DMAVERNIX_WAYLAND_MENUS=ON`, and the menus stay in the window. Getting them into Mavernix's panel needs something from Mavernix itself (for example a documented way for apps to publish a menu).
+
+## Tested
+
+`tools/smoke-test` builds nothing: it takes the bundles `packaging/make-bundle` wrote, installs them with Mavernix's own App Store back end from a GitHub of our own (`tools/test-store-install.py`), and starts each under a virtual display in a Fedora 44 container with Sea Lion mounted, then screenshots it. Last run: all ten installed and ran, and ran on Arch's Qt 6.12 too. Not tested: a real desktop session (menus in the panel, the dock, Mission Control), real mail accounts, sound.
 
 ## Open questions
 

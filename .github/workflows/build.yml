@@ -19,7 +19,7 @@ jobs:
     container: registry.fedoraproject.org/fedora:44
     strategy:
       matrix:
-        app: [textedit]
+        app: [textedit, activity-monitor, font-book, stickies, notes, ical, mail, terminal, quicktime, preview]
     steps:
       - uses: actions/checkout@v4
       - run: packaging/make-bundle ${{ matrix.app }} out
