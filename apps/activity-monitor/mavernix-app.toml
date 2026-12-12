@@ -1,0 +1,15 @@
+# How Activity Monitor shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Activity Monitor"
+summary = "See what your computer is doing: processes, CPU, memory, disks and network"
+category = "Utilities"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Lists the running processes and shows how much processor, memory, disk and network they use, with a graph for each.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-activity-monitor"
+desktop_entry = "share/applications/mavernix-activity-monitor.desktop"
