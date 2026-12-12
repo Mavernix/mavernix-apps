@@ -1,0 +1,15 @@
+# How Calendar shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "iCal"
+summary = "Calendars from .ics files and web addresses"
+category = "Productivity"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Day, week, month and year views, events with alarms (sounded while iCal is open) and calendars from .ics files or web addresses.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-ical"
+desktop_entry = "share/applications/mavernix-ical.desktop"
