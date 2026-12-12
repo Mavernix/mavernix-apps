@@ -11,7 +11,9 @@ The apps were written against another fork of Mavernix and drew Apple's pictures
 | App | State |
 |---|---|
 | TextEdit | builds and runs here; bundle builds in Fedora 44; no private Qt API any more |
-| others | not started |
+| others | imported; see the test log |
+| iTunes | held back: its Cider support starts and kills Cider (`pkill -f -i cider`), runs Xvfb and rewrites Cider's launchers (`--take-over-cider`). It comes back as a player that only talks to a Cider that is already running |
+| Finder, Messages, Zen theme | not part of this repository: Finder replaces Nautilus and sets portals, Messages and the Zen theme are separate projects |
 
 ## What the Theme Installer has to bring (for Mavernix, not this repository)
 

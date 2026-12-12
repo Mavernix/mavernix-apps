@@ -10,7 +10,6 @@
 #include <QActionGroup>
 #include <QApplication>
 #include <QFile>
-#include <QProcess>
 #include <QDataStream>
 #include <QLabel>
 #include <QLocalServer>
@@ -68,32 +67,19 @@ QMenu *addAppMenu(QMenuBar *bar, QWidget *window, const AppInfo &info)
     {
         auto *group = new QActionGroup(look);
         const struct { int d; const char *label; } items[] = {
-            {int(Design::SnowLeopard), "Snow Leopard (10.6)"},
             {int(Design::Mavericks), "Mavericks (10.9)"},
             {int(Design::Mojave), "Mojave (10.14)"},
-            {-1, "Same as Mavernix Settings"},
+            {-1, "Same as the Desktop"},
         };
         for (const auto &it : items) {
             if (it.d < 0)
                 look->addSeparator();
-            const char *label = it.d == int(Design::SnowLeopard) && !Theme::s_snowLeopard ? "Mountain Lion (10.8)" : it.label;
-            QAction *a = look->addAction(QApplication::translate("Aqua", label));
+            QAction *a = look->addAction(QApplication::translate("Aqua", it.label));
             a->setCheckable(true);
             a->setData(it.d);
             group->addAction(a);
             QObject::connect(a, &QAction::triggered, qApp, [d = it.d] { Theme::setAppEntry(d); });
         }
-        look->addSeparator();
-        look->addAction(QApplication::translate("Aqua", "All Apps…"), qApp, [] {
-            for (const QString &dir : {QStringLiteral("/usr/lib/mavernix/bin"), QStringLiteral("/usr/lib64/mavernix/bin"),
-                                       QStringLiteral("/usr/local/lib/mavernix/bin"),
-                                       QStringLiteral("/usr/lib/x86_64-linux-gnu/mavernix/bin")})
-                if (QFile::exists(dir + QStringLiteral("/mavernix-settings"))
-                    && QFile::exists(QStringLiteral("/usr/share/mavernix-classic-desktop/Classic.qml"))
-                    && QProcess::startDetached(dir + QStringLiteral("/mavernix-settings"), {QStringLiteral("toolkits")}))
-                    return;
-            QProcess::startDetached(QStringLiteral("mavernix-app-styles"), {});
-        });
         QObject::connect(look, &QMenu::aboutToShow, look, [look] {
             const int own = Theme::appEntry();
             for (QAction *a : look->actions())

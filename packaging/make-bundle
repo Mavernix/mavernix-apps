@@ -23,7 +23,7 @@ source=$(cd "$(dirname "$0")/.." && pwd)
 
 # Build tools, and what each app needs at build time. No private Qt headers:
 # a program that uses them only runs on the exact Qt it was built with.
-packages=(gcc-c++ cmake ninja-build pkgconf-pkg-config qt6-qtbase-devel zlib-devel)
+packages=(gcc-c++ cmake ninja-build pkgconf-pkg-config qt6-qtbase-devel zlib-devel patchelf)
 [[ -f "$source/apps/$app/build-packages.txt" ]] && mapfile -t -O "${#packages[@]}" packages < "$source/apps/$app/build-packages.txt"
 dnf install -y --setopt=install_weak_deps=False "${packages[@]}"
 
@@ -31,9 +31,26 @@ work=$(mktemp -d)
 bundle="$work/$app"
 
 cmake -S "$source" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_INSTALL_PREFIX=$bundle" \
-    "-DMAVERNIX_APPS=$app"
+    "-DMAVERNIX_APPS=$app" '-DCMAKE_INSTALL_RPATH=$ORIGIN/../lib'
 cmake --build "$work/build"
 cmake --install "$work/build" --strip
+
+# Libraries the app needs that Mavernix doesn't bring (apps/APP/bundle-libs.txt, one
+# library name a line, such as libvterm.so.0): each goes into lib/ with whatever it
+# needs that isn't already needed by Qt's own widgets, which Mavernix always has.
+if [[ -f "$source/apps/$app/bundle-libs.txt" ]]; then
+    mkdir -p "$bundle/lib"
+    ldd "$(ldconfig -p | awk '/libQt6Widgets.so.6 /{print $NF; exit}')" | awk '/=> \//{print $3}' | sort > "$work/provided"
+    while read -r lib; do
+        [[ -z "$lib" || "$lib" == \#* ]] && continue
+        path=$(ldconfig -p | awk -v l="$lib" '$1 == l {print $NF; exit}')
+        [[ -n "$path" ]] || { echo "make-bundle: $lib is not installed" >&2; exit 1; }
+        { echo "$path"; ldd "$path" | awk '/=> \//{print $3}'; } | sort -u | comm -23 - "$work/provided" | while read -r file; do
+            cp -L "$file" "$bundle/lib/"
+            patchelf --set-rpath '$ORIGIN' "$bundle/lib/$(basename "$file")"
+        done
+    done < "$source/apps/$app/bundle-libs.txt"
+fi
 
 mkdir -p "$out"
 tar --create --gzip --file "$out/$app-x86_64.tar.gz" --directory "$work" --owner=0 --group=0 "$app"

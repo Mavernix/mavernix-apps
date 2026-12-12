@@ -19,7 +19,7 @@ endif()
 find_package(PkgConfig QUIET)
 
 # The apps to build: a folder of apps/ each. packaging/make-bundle builds one.
-set(MAVERNIX_APPS "textedit" CACHE STRING "Which apps to build, as a ;-separated list of folders of apps/")
+set(MAVERNIX_APPS "textedit;activity-monitor;font-book;stickies;notes;ical;mail;terminal;quicktime;preview" CACHE STRING "Which apps to build, as a ;-separated list of folders of apps/")
 
 include(GNUInstallDirs)
 add_subdirectory(style)
