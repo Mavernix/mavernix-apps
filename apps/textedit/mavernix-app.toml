@@ -5,6 +5,8 @@
 title = "TextEdit"
 summary = "Write and edit rich text, Word and plain text documents"
 category = "Productivity"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
 description = """
 Rich text, plain text, RTF, Word, OpenDocument and HTML, with a format bar, a ruler with tabs, lists and line numbers.
 

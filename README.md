@@ -10,6 +10,10 @@ This repository is a work in progress: the apps come from a set made by someone 
 - **No Apple files are in this repository or in a bundle.** An app's pictures are cut from the user's own installer by the Theme Installer, when they import Sea Lion, and the app reads them from the theme (`theme_directory` in the file `DESKTOP_SHELL_SETTINGS` names, as Bandstand does). Without that theme, the app is not offered.
 - Apps don't change the rest of the system: no default applications, no removed programs, nothing outside the app's own folder.
 
+## Authors and licence
+
+The apps were written by TJDownchurch, who agreed to release them under the same licence as Mavernix, GPL-3.0-or-later (see [LICENSE](LICENSE)). Changes here are by the Mavernix contributors. The two Wayland protocol files in `style/protocols/` keep their own licences (their headers say which).
+
 ## Layout
 
 | Folder | What it is |

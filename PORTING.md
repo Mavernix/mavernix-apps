@@ -32,6 +32,6 @@ Until both are gone, no bundle may be released.
 ## Open questions
 
 - **Distribution.** The store installs one repository as one app (its name, its release's tag, `NAME-x86_64.tar.gz`). This repository holds many apps, so it needs either a release repository per app that CI publishes to, or the store learning to read a list of apps from one repository, as it does for extensions (`mavernix-extensions`).
-- **Licence and authors.** The code comes from someone else's set; no licence is chosen until they say which.
+- **Licence and authors.** Settled: TJDownchurch wrote the apps and agreed to GPL-3.0-or-later with attribution (README, each app's `developer`). Source files still lack SPDX headers.
 - **Designs.** The apps still offer Mountain Lion, Snow Leopard and Mojave designs and a design picker (`Design.conf`, "All Apps…" in the Look menu). Only Sea Lion's look will remain; the picker goes.
 - **Offered only with the theme.** A key in `mavernix-app.toml` such as `requires_theme = "sea-lion"` and the store honouring it.
