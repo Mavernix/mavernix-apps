@@ -1,0 +1,15 @@
+# How Notes shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Notes"
+summary = "Write notes in folders"
+category = "Productivity"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Notes in folders, with search, checklists, tables, attachments and PDF export.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-notes"
+desktop_entry = "share/applications/mavernix-notes.desktop"
