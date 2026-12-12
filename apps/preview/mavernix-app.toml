@@ -1,0 +1,15 @@
+# How Preview shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Preview"
+summary = "View PDFs and pictures"
+category = "Graphics"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Open PDFs and pictures, turn pages, rotate, and convert between formats. It brings poppler along.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-preview"
+desktop_entry = "share/applications/mavernix-preview.desktop"
