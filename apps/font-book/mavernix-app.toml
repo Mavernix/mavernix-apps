@@ -1,0 +1,15 @@
+# How Font Book shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Font Book"
+summary = "Preview, install and organise fonts"
+category = "Utilities"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Browse the fonts on your computer, preview them, turn them on and off, install new ones and keep them in collections.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-font-book"
+desktop_entry = "share/applications/mavernix-font-book.desktop"
