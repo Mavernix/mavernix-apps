@@ -26,17 +26,7 @@
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 
-#ifdef HAVE_QZIP
-#if __has_include(<QtCore/private/qzipreader_p.h>)
-#include <QtCore/private/qzipreader_p.h>
-#include <QtCore/private/qzipwriter_p.h>
-#elif __has_include(<QtGui/private/qzipreader_p.h>)
-#include <QtGui/private/qzipreader_p.h>
-#include <QtGui/private/qzipwriter_p.h>
-#else
-#undef HAVE_QZIP
-#endif
-#endif
+#include "Zip.h"
 
 namespace Formats {
 static qreal pxPerPt()
@@ -61,9 +51,7 @@ QList<Info> writable(bool rich)
         {Kind::Html, QStringLiteral("Web Page (.html)"), QStringLiteral("html"), true},
         {Kind::Odt, QStringLiteral("OpenDocument Text (.odt)"), QStringLiteral("odt"), true},
     };
-#ifdef HAVE_QZIP
     l.append({Kind::Docx, QStringLiteral("Word 2007 Format (.docx)"), QStringLiteral("docx"), true});
-#endif
     l.append({Kind::Markdown, QStringLiteral("Markdown (.md)"), QStringLiteral("md"), true});
     l.append({Kind::Plain, QStringLiteral("Plain Text (.txt)"), QStringLiteral("txt"), true});
     return l;
@@ -923,7 +911,6 @@ bool fromRtf(const QByteArray &rtf, QTextDocument *doc, const QString &attachmen
     return r.parse(rtf);
 }
 
-#ifdef HAVE_QZIP
 namespace {
 const char *W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
@@ -1228,8 +1215,7 @@ bool writeDocx(const QTextDocument *doc, const QString &path, QString *error)
             *error = f.errorString();
         return false;
     }
-    QZipWriter z(&f);
-    z.setCompressionPolicy(QZipWriter::AutoCompress);
+    Aqua::ZipWriter z(&f);
     z.addFile(QStringLiteral("[Content_Types].xml"),
               "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
               "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
@@ -1269,12 +1255,12 @@ bool writeDocx(const QTextDocument *doc, const QString &path, QString *error)
     for (const auto &m : media)
         z.addFile(QStringLiteral("word/media/") + m.first, m.second);
     z.close();
-    return z.status() == QZipWriter::NoError;
+    return z.ok();
 }
 
 bool readDocx(const QString &path, QTextDocument *doc, QString *error)
 {
-    QZipReader z(path);
+    Aqua::ZipReader z(path);
     if (!z.isReadable()) {
         if (error)
             *error = QStringLiteral("The file isn't a Word document.");
@@ -1589,7 +1575,7 @@ bool readDocx(const QString &path, QTextDocument *doc, QString *error)
 
 bool readOdt(const QString &path, QTextDocument *doc, QString *error)
 {
-    QZipReader z(path);
+    Aqua::ZipReader z(path);
     const QByteArray xml = z.fileData(QStringLiteral("content.xml"));
     if (xml.isEmpty()) {
         if (error)
@@ -1738,7 +1724,6 @@ bool readOdt(const QString &path, QTextDocument *doc, QString *error)
     return true;
 }
 }
-#endif
 
 static QString soffice()
 {
@@ -1822,11 +1807,7 @@ LoadResult load(const QString &path, QTextDocument *doc, const QString &plainFam
                      tmp.path(), path});
         p.waitForFinished(120000);
         const QString out = tmp.path() + QLatin1Char('/') + fi.completeBaseName() + QStringLiteral(".docx");
-#ifdef HAVE_QZIP
         res.ok = readDocx(out, doc, &res.error);
-#else
-        res.error = QStringLiteral("Word documents need Qt's private headers at build time.");
-#endif
         return res;
     }
     QFile f(path);
@@ -1840,7 +1821,6 @@ LoadResult load(const QString &path, QTextDocument *doc, const QString &plainFam
         res.ok = fromRtf(data, doc, fi.absolutePath());
         return res;
     }
-#ifdef HAVE_QZIP
     if (kind == Kind::Docx) {
         res.ok = readDocx(path, doc, &res.error);
         return res;
@@ -1849,7 +1829,6 @@ LoadResult load(const QString &path, QTextDocument *doc, const QString &plainFam
         res.ok = readOdt(path, doc, &res.error);
         return res;
     }
-#endif
     QString enc;
     const QString text = decodeText(data, &enc);
     if (kind == Kind::Html) {
@@ -1917,13 +1896,7 @@ bool save(const QTextDocument *doc, const QString &path, Kind kind, QString *err
         return true;
     }
     case Kind::Docx:
-#ifdef HAVE_QZIP
         return writeDocx(doc, path, error);
-#else
-        if (error)
-            *error = QStringLiteral("Word documents need Qt's private headers at build time.");
-        return false;
-#endif
     case Kind::Pdf: {
         QPdfWriter pdf(path);
         pdf.setPageSize(QPageSize(QPageSize::Letter));

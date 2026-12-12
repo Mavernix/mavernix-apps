@@ -9,9 +9,11 @@ add_library(mavernix-aqua STATIC
     src/AquaArt.cpp
     src/AquaFileDialog.cpp
     src/ThemeFolder.cpp
+    src/Zip.cpp
 )
 target_include_directories(mavernix-aqua PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(mavernix-aqua PUBLIC Qt6::Widgets Qt6::Network)
+find_package(ZLIB REQUIRED)
+target_link_libraries(mavernix-aqua PUBLIC Qt6::Widgets Qt6::Network ZLIB::ZLIB)
 target_compile_definitions(mavernix-aqua PRIVATE QT_NO_CAST_FROM_ASCII)
 if(TARGET Qt6::DBus)
     target_sources(mavernix-aqua PRIVATE src/DBusMenuExporter.cpp)
@@ -22,7 +24,7 @@ if(PkgConfig_FOUND)
     pkg_check_modules(WAYLAND_CLIENT QUIET IMPORTED_TARGET wayland-client)
 endif()
 find_program(WAYLAND_SCANNER wayland-scanner)
-if(TARGET Qt6::DBus AND TARGET Qt6::GuiPrivate AND WAYLAND_CLIENT_FOUND AND WAYLAND_SCANNER)
+if(MAVERNIX_WAYLAND_MENUS AND TARGET Qt6::DBus AND TARGET Qt6::GuiPrivate AND WAYLAND_CLIENT_FOUND AND WAYLAND_SCANNER)
     set(APPMENU_XML ${CMAKE_CURRENT_SOURCE_DIR}/protocols/appmenu.xml)
     set(APPMENU_H ${CMAKE_CURRENT_BINARY_DIR}/wayland-appmenu-client-protocol.h)
     set(APPMENU_C ${CMAKE_CURRENT_BINARY_DIR}/wayland-appmenu-protocol.c)
@@ -39,7 +41,5 @@ if(TARGET Qt6::DBus AND TARGET Qt6::GuiPrivate AND WAYLAND_CLIENT_FOUND AND WAYL
     target_include_directories(mavernix-aqua PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
     target_compile_definitions(mavernix-aqua PUBLIC HAVE_WAYLAND_APPMENU)
     target_link_libraries(mavernix-aqua PUBLIC Qt6::GuiPrivate PkgConfig::WAYLAND_CLIENT)
-else()
-    message(STATUS "Wayland top-bar menus off: install qt6-base-private-dev, libwayland-dev and libwayland-bin")
 endif()
 set_target_properties(mavernix-aqua PROPERTIES POSITION_INDEPENDENT_CODE ON)

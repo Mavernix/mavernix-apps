@@ -10,7 +10,7 @@ The apps were written against another fork of Mavernix and drew Apple's pictures
 
 | App | State |
 |---|---|
-| TextEdit | builds and runs here; bundle builds in Fedora 44; blocked on Qt private API (above) |
+| TextEdit | builds and runs here; bundle builds in Fedora 44; no private Qt API any more |
 | others | not started |
 
 ## What the Theme Installer has to bring (for Mavernix, not this repository)
@@ -20,14 +20,12 @@ An app finds the theme's folder through `DESKTOP_SHELL_SETTINGS` (`theme_directo
 - the theme's own window buttons, `images/{close,minimize,maximize}-{normal,hover,pressed,inactive,disabled}.png` (already there; Sea Lion Dark has its own set). A fullscreen button the theme lacks is drawn.
 - `apps/APP/NAME.png` and `NAME@2x.png`: pictures cut from the installer for one app. TextEdit wants `apps/textedit/align-0..3` and `apps/textedit/list` (OS X 10.9's SArtFile entries 118, 119, 121, 120 and 142, which the Theme Installer already decodes). Without them it draws the glyphs itself.
 
-## Blocking: Qt's private API
+## Qt's private API (fixed for zip; the menus wait)
 
-The bundle built in Fedora 44 (Qt 6.11) does not load on a newer Qt: `libQt6Core.so.6: version 'Qt_6.11_PRIVATE_API' not found`, checked on Qt 6.12.1. Two things use private headers, and a binary that uses them only runs on the exact Qt it was built with:
+A program that uses Qt's private headers only runs on the exact Qt it was built with (`Qt_6.11_PRIVATE_API`), which breaks "built on the oldest system, runs on newer ones". Bundles carry none now:
 
-- `QZipReader`/`QZipWriter` in `apps/textedit/src/Formats.cpp` (Word, OpenDocument and the like). Replace with a small helper in Python 3 (`zipfile`), which Mavernix always has, or a bundled zip library.
-- `qpa/qplatformnativeinterface.h` in `style/src/WaylandAppMenu.cpp` and `WaylandToplevels.cpp` (to reach the Wayland surface for the top-bar menu and for Hide Others). Replace with Qt's public native-interface classes where they exist.
-
-Until both are gone, no bundle may be released.
+- Word and OpenDocument files: `style/src/Zip.cpp`, a small zip reader and writer on zlib, tested against Python's `zipfile` (`tests/test_zip.cpp`).
+- The top-bar menu and Hide Others (`WaylandAppMenu`, `WaylandToplevels`) need the Wayland surface, which Qt only hands out through a private header. They are off unless built with `-DMAVERNIX_WAYLAND_MENUS=ON`, and the menus stay in the window. Getting them into Mavernix's panel needs something from Mavernix itself (for example a documented way for apps to publish a menu).
 
 ## Open questions
 

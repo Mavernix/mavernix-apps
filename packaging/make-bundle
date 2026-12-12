@@ -21,9 +21,9 @@ out=${2:?usage: make-bundle APP OUT}
 source=$(cd "$(dirname "$0")/.." && pwd)
 [[ -f "$source/apps/$app/mavernix-app.toml" ]] || { echo "make-bundle: apps/$app/mavernix-app.toml is missing" >&2; exit 1; }
 
-# Build tools, and what each app needs at build time. Qt's private headers are
-# for the apps' top-bar menus and for reading Word files.
-packages=(gcc-c++ cmake ninja-build pkgconf-pkg-config qt6-qtbase-devel qt6-qtbase-private-devel wayland-devel)
+# Build tools, and what each app needs at build time. No private Qt headers:
+# a program that uses them only runs on the exact Qt it was built with.
+packages=(gcc-c++ cmake ninja-build pkgconf-pkg-config qt6-qtbase-devel zlib-devel)
 [[ -f "$source/apps/$app/build-packages.txt" ]] && mapfile -t -O "${#packages[@]}" packages < "$source/apps/$app/build-packages.txt"
 dnf install -y --setopt=install_weak_deps=False "${packages[@]}"
 

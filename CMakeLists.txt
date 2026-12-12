@@ -6,8 +6,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+# The top-bar menu and "Hide Others" reach Wayland through Qt's private headers.
+# A program that uses them only runs on the exact Qt it was built with, so
+# bundles for the App Store are built without (the menus then stay in the
+# window). See PORTING.md.
+option(MAVERNIX_WAYLAND_MENUS "Top-bar menus and Hide Others (private Qt API: only runs on the Qt it was built with)" OFF)
 find_package(Qt6 6.2 REQUIRED COMPONENTS Widgets Network)
-find_package(Qt6 QUIET COMPONENTS DBus GuiPrivate Svg)
+find_package(Qt6 QUIET COMPONENTS DBus Svg)
+if(MAVERNIX_WAYLAND_MENUS)
+    find_package(Qt6 QUIET COMPONENTS GuiPrivate)
+endif()
 find_package(PkgConfig QUIET)
 
 # The apps to build: a folder of apps/ each. packaging/make-bundle builds one.
@@ -30,3 +38,10 @@ endfunction()
 foreach(app IN LISTS MAVERNIX_APPS)
     add_subdirectory(apps/${app})
 endforeach()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(test_zip tests/test_zip.cpp)
+    target_link_libraries(test_zip PRIVATE mavernix-aqua)
+    add_test(NAME zip COMMAND test_zip)
+endif()
