@@ -1,0 +1,10 @@
+docs/screenshots/textedit.png
+docs/screenshots/activity-monitor.png
+docs/screenshots/font-book.png
+docs/screenshots/stickies.png
+docs/screenshots/notes.png
+docs/screenshots/ical.png
+docs/screenshots/mail.png
+docs/screenshots/terminal.png
+docs/screenshots/quicktime.png
+docs/screenshots/preview.png
