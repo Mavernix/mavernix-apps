@@ -1,0 +1,39 @@
+# Pushing a tag such as v0.2.0 builds every app's bundle in Fedora 44 and makes
+# the release Mavernix's App Store reads (its `apps_repository`): apps.toml,
+# each bundle and the pictures. The tag is every app's version.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:44
+    strategy:
+      matrix:
+        app: [textedit, activity-monitor, font-book, stickies, notes, ical, mail, terminal, quicktime, preview]
+    steps:
+      - uses: actions/checkout@v4
+      - run: packaging/make-bundle ${{ matrix.app }} out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}
+          path: out/${{ matrix.app }}-x86_64.tar.gz
+
+  release:
+    needs: bundle
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      # One folder for each app: bundles/textedit/textedit-x86_64.tar.gz, ...
+      - uses: actions/download-artifact@v4
+        with:
+          path: bundles
+      - run: python3 -I packaging/make-release bundles "${GITHUB_REF_NAME#v}" release
+      - run: gh release create "$GITHUB_REF_NAME" release/* --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

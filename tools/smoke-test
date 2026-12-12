@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Installs every built bundle through Mavernix's own App Store back end, then starts
+# Installs every app of a release through Mavernix's own App Store back end, then starts
 # each app under a virtual display and takes a screenshot of it.
 #
-#   tools/smoke-test BUNDLES_DIR MAVERNIX_CHECKOUT THEME_DIR OUT_DIR
+#   tools/smoke-test RELEASE_DIR MAVERNIX_CHECKOUT THEME_DIR OUT_DIR
 #
-# BUNDLES_DIR   one folder per app, as packaging/make-bundle writes them (out/textedit/, ...)
+# RELEASE_DIR   what packaging/make-release wrote: apps.toml and the bundles
 # MAVERNIX_CHECKOUT  a Mavernix source folder (its src/apps/app-store/backend installs)
 # THEME_DIR     an imported Sea Lion theme (~/.local/share/mavernix/themes/sea-lion), mounted read-only
 # OUT_DIR       gets APP.png and APP.log for each app, and the store's home folder in home/
@@ -12,18 +12,18 @@
 # Needs podman and the image from tools/Containerfile.test (mavernix-apps-test).
 # Prints one line per app: installed or not, running after 6 seconds or not.
 set -uo pipefail
-bundles=$(realpath "${1:?usage: smoke-test BUNDLES_DIR MAVERNIX_CHECKOUT THEME_DIR OUT_DIR}")
+release=$(realpath "${1:?usage: smoke-test RELEASE_DIR MAVERNIX_CHECKOUT THEME_DIR OUT_DIR}")
 mavernix=$(realpath "${2:?}") theme=$(realpath "${3:?}")
 mkdir -p "${4:?}" && out=$(realpath "$4")
 here=$(cd "$(dirname "$0")" && pwd)
 
-python3 "$here/test-store-install.py" "$mavernix/src/apps/app-store/backend" "$bundles" "$out/home" || echo "(some did not install)"
+python3 "$here/test-store-install.py" "$mavernix/src/apps/app-store/backend" "$release" "$out/home" || echo "(some did not install)"
 echo "{\"theme_directory\": \"/theme\"}" > "$out/shell-settings.json"
 
 failed=0
 for folder in "$out"/home/data/mavernix/apps/*/; do
     app=$(basename "$folder")
-    command=$(sed -n 's/^command *= *"\(.*\)"/\1/p' "$bundles/$app/mavernix-app.toml")
+    command=$(python3 -I -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb"))[sys.argv[2]]["command"])' "$release/apps.toml" "$app")
     result=$(podman run --rm --userns=keep-id -e HOME=/home/t -v "$out/home/data:/home/t/.local/share" \
         -v "$theme:/theme:ro" -v "$out:/out" -e DESKTOP_SHELL_SETTINGS=/out/shell-settings.json \
         -e QT_QPA_PLATFORM=xcb -e XDG_RUNTIME_DIR=/tmp localhost/mavernix-apps-test sh -c "

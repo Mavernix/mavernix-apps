@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Collects what Mavernix's App Store reads from the latest release of this repository:
+
+    packaging/make-release BUNDLES VERSION OUT
+
+BUNDLES  a folder with one folder for each app, as packaging/make-bundle writes
+         them (BUNDLES/textedit/textedit-x86_64.tar.gz, ...)
+VERSION  the release's version, such as 0.2.0 (the tag without its v)
+OUT      where to put the release's files: apps.toml, each bundle, and the
+         pictures the listings name
+
+Attach everything in OUT to one GitHub release. The format is in Mavernix's
+docs/app-store.md ("Many apps in one repository").
+"""
+
+import json
+import re
+import shutil
+import sys
+import tomllib
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parent.parent
+SAFE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+MACHINE = "x86_64"
+
+
+def toml_value(value):
+    if isinstance(value, str):
+        # A JSON string is a TOML basic string.
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ", ".join(toml_value(item) for item in value) + "]"
+    raise TypeError(f"can't write {value!r}")
+
+
+def main(arguments):
+    if len(arguments) != 3:
+        print(__doc__, file=sys.stderr)
+        return 2
+    bundles, version, out = Path(arguments[0]), arguments[1], Path(arguments[2])
+    if not SAFE.fullmatch(version):
+        print(f"make-release: {version!r} isn't a version (letters, digits, . - and _)", file=sys.stderr)
+        return 1
+    out.mkdir(parents=True, exist_ok=True)
+
+    index = []
+    for listing_file in sorted((SOURCE / "apps").glob("*/mavernix-app.toml")):
+        name = listing_file.parent.name
+        bundle = bundles / name / f"{name}-{MACHINE}.tar.gz"
+        if not bundle.is_file():
+            print(f"make-release: no bundle for {name}: {bundle}", file=sys.stderr)
+            return 1
+        listing = tomllib.loads(listing_file.read_text())
+        shutil.copy(bundle, out / bundle.name)
+        for key, folder in (("icon", listing_file.parent / "data"), ("screenshots", SOURCE / "docs" / "screenshots")):
+            for file_name in [listing[key]] if key == "icon" and key in listing else listing.get(key, []):
+                if "/" in file_name or not (folder / file_name).is_file():
+                    print(f"make-release: {name}'s {key} {file_name!r} isn't a file in {folder}", file=sys.stderr)
+                    return 1
+                shutil.copy(folder / file_name, out / file_name)
+        entry = [f"[{name}]", f"version = {toml_value(version)}"]
+        entry += [f"{key} = {toml_value(value)}" for key, value in listing.items()]
+        index.append("\n".join(entry))
+
+    (out / "apps.toml").write_text("\n\n".join(index) + "\n")
+    print(f"make-release: {len(index)} apps in {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
