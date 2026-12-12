@@ -1,0 +1,15 @@
+# How Mail shows up in the Mavernix App Store (format: Mavernix's docs/app-store.md).
+
+title = "Mail"
+summary = "Read and write mail for IMAP and SMTP accounts"
+category = "Internet"
+developer = "TJDownchurch"
+license = "GPL-3.0-or-later"
+description = """
+Mail for IMAP and SMTP accounts, with unified mailboxes, your own folders, attachments and pictures from the web only when asked. Passwords go to the keyring.
+
+It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+"""
+
+command = "bin/mavernix-mail"
+desktop_entry = "share/applications/mavernix-mail.desktop"
