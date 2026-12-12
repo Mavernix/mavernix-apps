@@ -38,16 +38,25 @@ cmake --install "$work/build" --strip
 # Libraries the app needs that Mavernix doesn't bring (apps/APP/bundle-libs.txt, one
 # library name a line, such as libvterm.so.0): each goes into lib/ with whatever it
 # needs that isn't already needed by Qt's own widgets, which Mavernix always has.
+# A line starting with - is a pattern never to bundle (-libssl*): the system's
+# own libraries (OpenSSL, Kerberos, curl, ...) must stay the system's, because a
+# bundled one next to a system one of another version fails to load.
 if [[ -f "$source/apps/$app/bundle-libs.txt" ]]; then
     mkdir -p "$bundle/lib"
     ldd "$(ldconfig -p | awk '/libQt6Widgets.so.6 /{print $NF; exit}')" | awk '/=> \//{print $3}' | sort > "$work/provided"
+    excluded=()
+    while read -r lib; do [[ "$lib" == -* ]] && excluded+=("${lib#-}"); done < "$source/apps/$app/bundle-libs.txt"
     while read -r lib; do
-        [[ -z "$lib" || "$lib" == \#* ]] && continue
+        [[ -z "$lib" || "$lib" == \#* || "$lib" == -* ]] && continue
         path=$(ldconfig -p | awk -v l="$lib" '$1 == l {print $NF; exit}')
         [[ -n "$path" ]] || { echo "make-bundle: $lib is not installed" >&2; exit 1; }
         { echo "$path"; ldd "$path" | awk '/=> \//{print $3}'; } | sort -u | comm -23 - "$work/provided" | while read -r file; do
+            name=$(basename "$file")
+            skip=0
+            for pattern in "${excluded[@]}"; do [[ "$name" == $pattern ]] && skip=1; done
+            [[ $skip = 1 ]] && continue
             cp -L "$file" "$bundle/lib/"
-            patchelf --set-rpath '$ORIGIN' "$bundle/lib/$(basename "$file")"
+            patchelf --set-rpath '$ORIGIN' "$bundle/lib/$name"
         done
     done < "$source/apps/$app/bundle-libs.txt"
 fi
