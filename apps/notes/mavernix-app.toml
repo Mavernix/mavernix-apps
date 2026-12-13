@@ -17,9 +17,9 @@ requires_theme = ["sea-lion", "mojave"]
 command = "bin/mavernix-notes"
 desktop_entry = "share/applications/mavernix-notes.desktop"
 
-# Its own icon, and the icon theme's of this name where the theme has one
-# (a theme imported from an installer has Apple's).
-icon = "mavernix-notes.svg"
+# Apple's icon from the theme (a theme imported from an installer has it under this
+# name), else the system's icon for this kind of program.
 icon_name = "mavernix-notes"
+fallback_icon_names = ["accessories-notes", "org.gnome.Notes", "knotes", "accessories-text-editor"]
 
 screenshots = ["notes.png"]

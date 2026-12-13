@@ -17,4 +17,3 @@ add_executable(mavernix-mail
 mavernix_app(mavernix-mail)
 target_link_libraries(mavernix-mail PRIVATE Qt6::PrintSupport Qt6::Network)
 install(FILES data/mavernix-mail.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/mavernix-mail.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

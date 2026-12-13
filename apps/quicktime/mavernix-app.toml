@@ -17,9 +17,9 @@ requires_theme = ["sea-lion", "mojave"]
 command = "bin/mavernix-quicktime"
 desktop_entry = "share/applications/mavernix-quicktime.desktop"
 
-# Its own icon, and the icon theme's of this name where the theme has one
-# (a theme imported from an installer has Apple's).
-icon = "mavernix-quicktime.svg"
+# Apple's icon from the theme (a theme imported from an installer has it under this
+# name), else the system's icon for this kind of program.
 icon_name = "mavernix-quicktime"
+fallback_icon_names = ["multimedia-video-player", "org.gnome.Totem", "dragonplayer", "applications-multimedia"]
 
 screenshots = ["quicktime.png"]

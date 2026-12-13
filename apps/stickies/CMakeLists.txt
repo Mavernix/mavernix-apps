@@ -5,4 +5,3 @@ add_executable(mavernix-stickies
 mavernix_app(mavernix-stickies)
 target_link_libraries(mavernix-stickies PRIVATE Qt6::PrintSupport)
 install(FILES data/mavernix-stickies.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/mavernix-stickies.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
