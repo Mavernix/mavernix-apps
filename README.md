@@ -5,34 +5,34 @@ Mac-style apps for [Mavernix](https://github.com/Mavernix/mavernix). Get them fr
 Made for the Sea Lion theme (OS X 10.9) and they take their look and font from it. None of Apple's files are in here.
 
 ## TextEdit
-![TextEdit](docs/screenshots/textedit.png)
+![TextEdit](docs/screenshots/textedit.png) ![TextEdit, dark](docs/screenshots/textedit-dark.png)
 
 ## Activity Monitor
-![Activity Monitor](docs/screenshots/activity-monitor.png)
+![Activity Monitor](docs/screenshots/activity-monitor.png) ![Activity Monitor, dark](docs/screenshots/activity-monitor-dark.png)
 
 ## Font Book
-![Font Book](docs/screenshots/font-book.png)
+![Font Book](docs/screenshots/font-book.png) ![Font Book, dark](docs/screenshots/font-book-dark.png)
 
 ## Stickies
 ![Stickies](docs/screenshots/stickies.png)
 
 ## Notes
-![Notes](docs/screenshots/notes.png)
+![Notes](docs/screenshots/notes.png) ![Notes, dark](docs/screenshots/notes-dark.png)
 
 ## iCal
-![iCal](docs/screenshots/ical.png)
+![iCal](docs/screenshots/ical.png) ![iCal, dark](docs/screenshots/ical-dark.png)
 
 ## Mail
 ![Mail](docs/screenshots/mail.png)
 
 ## Terminal
-![Terminal](docs/screenshots/terminal.png)
+![Terminal](docs/screenshots/terminal.png) ![Terminal, dark](docs/screenshots/terminal-dark.png)
 
 ## QuickTime Player
-![QuickTime Player](docs/screenshots/quicktime.png)
+![QuickTime Player](docs/screenshots/quicktime.png) ![QuickTime Player, dark](docs/screenshots/quicktime-dark.png)
 
 ## Preview
-![Preview](docs/screenshots/preview.png)
+![Preview](docs/screenshots/preview.png) ![Preview, dark](docs/screenshots/preview-dark.png)
 
 ## Build
 
