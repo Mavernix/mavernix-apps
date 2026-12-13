@@ -38,6 +38,6 @@ QString themePicture(const QString &relativePath)
 
 QString appPicture(const QString &app, const QString &name)
 {
-    return existing(QStringLiteral("apps/%1/%2").arg(app, name));
+    return existing(QStringLiteral("images/apps/%1/%2").arg(app, name));
 }
 }

@@ -19,7 +19,7 @@ The apps were written against another fork of Mavernix and drew Apple's pictures
 An app finds the theme's folder through `DESKTOP_SHELL_SETTINGS` (`theme_directory`). It reads:
 
 - the theme's own window buttons, `images/{close,minimize,maximize}-{normal,hover,pressed,inactive,disabled}.png` (already there; Sea Lion Dark has its own set). A fullscreen button the theme lacks is drawn.
-- `apps/APP/NAME.png` and `NAME@2x.png`: pictures cut from the installer for one app. TextEdit wants `apps/textedit/align-0..3` and `apps/textedit/list` (OS X 10.9's SArtFile entries 118, 119, 121, 120 and 142, which the Theme Installer already decodes). Without them it draws the glyphs itself.
+- `images/apps/APP/NAME.png` and `NAME@2x.png`: pictures cut from the installer for one app. The Theme Installer (Mavernix, `APP_PICTURES` in `make_theme.py`) writes what Mavericks' shared art file gives: TextEdit's `align-0..3` and `list`, the `mav-info` and `mav-gear` buttons of Activity Monitor, Font Book's `ml-info` and `mav-info`, Preview's `mav-share`. The rest (toolbar pictures that live in each app's own folder in the installer, such as Activity Monitor's `mav-stop`) still need the installer's file list extended. An app that finds a picture missing draws its own.
 
 ## Qt's private API (fixed for zip; the menus wait)
 

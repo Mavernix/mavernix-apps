@@ -15,6 +15,6 @@ QString themeFolder();
 QString themePicture(const QString &relativePath);
 
 // A picture the Theme Installer cut from the user's installer for one app:
-// "apps/APP/NAME.png" in the theme's folder. Empty if missing.
+// "images/apps/APP/NAME.png" in the theme's folder. Empty if missing.
 QString appPicture(const QString &app, const QString &name);
 }
