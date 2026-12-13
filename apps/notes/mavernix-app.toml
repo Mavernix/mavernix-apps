@@ -8,13 +8,18 @@ license = "GPL-3.0-or-later"
 description = """
 Notes in folders, with search, checklists, tables, attachments and PDF export.
 
-It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
+It takes its look from the theme: Sea Lion (Mavericks) or Mojave, light or dark.
 """
 
-# The store leaves the app out until this theme is installed (Mavernix's docs/app-store.md).
-requires_theme = "sea-lion"
+# The store leaves the app out until one of these themes is installed (Mavernix's docs/app-store.md).
+requires_theme = ["sea-lion", "mojave"]
 
 command = "bin/mavernix-notes"
 desktop_entry = "share/applications/mavernix-notes.desktop"
+
+# Its own icon, and the icon theme's of this name where the theme has one
+# (a theme imported from an installer has Apple's).
+icon = "mavernix-notes.svg"
+icon_name = "mavernix-notes"
 
 screenshots = ["notes.png"]

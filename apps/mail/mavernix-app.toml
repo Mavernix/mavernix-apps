@@ -6,15 +6,20 @@ category = "Internet"
 developer = "TJDownchurch"
 license = "GPL-3.0-or-later"
 description = """
-Mail for IMAP and SMTP accounts, with unified mailboxes, your own folders, attachments and pictures from the web only when asked. Passwords go to the keyring.
+Mail for IMAP and SMTP accounts, with unified mailboxes, your own folders, attachments and pictures from the web only when asked. Passwords go to the keyring (secret-tool), or, without one, to a file only you can read.
 
-It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
+It takes its look from the theme: Sea Lion (Mavericks) or Mojave, light or dark.
 """
 
-# The store leaves the app out until this theme is installed (Mavernix's docs/app-store.md).
-requires_theme = "sea-lion"
+# The store leaves the app out until one of these themes is installed (Mavernix's docs/app-store.md).
+requires_theme = ["sea-lion", "mojave"]
 
 command = "bin/mavernix-mail"
 desktop_entry = "share/applications/mavernix-mail.desktop"
+
+# Its own icon, and the icon theme's of this name where the theme has one
+# (a theme imported from an installer has Apple's).
+icon = "mavernix-mail.svg"
+icon_name = "mavernix-mail"
 
 screenshots = ["mail.png"]
