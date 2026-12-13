@@ -29,6 +29,8 @@ struct AppInfo {
     QString copyright;
     QIcon icon;
     std::function<void()> preferences;
+    // Offer the Mountain Lion design in the Design menu (iCal, which has its leather).
+    bool mountainLion = false;
 };
 
 QMenu *addAppMenu(QMenuBar *bar, QWidget *window, const AppInfo &info);

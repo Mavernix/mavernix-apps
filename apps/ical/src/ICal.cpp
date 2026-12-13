@@ -76,10 +76,11 @@ protected:
     }
     void paintEvent(QPaintEvent *) override
     {
-        // Mountain Lion's torn edge, which only its own installer has: none, until a theme brings it.
-        static const QPixmap torn = Aqua::artPixmap(QStringLiteral("ml-torn"));
-        if (torn.isNull())
-            return;
+        // Mountain Lion's torn-off pages, which only its own installer has; drawn until a theme brings them.
+        static const QPixmap torn = [] {
+            const QPixmap art = Aqua::artPixmap(QStringLiteral("ml-torn"));
+            return art.isNull() ? Aqua::drawnTornEdge(QColor(248, 246, 241), 10) : art;
+        }();
         QPainter p(this);
         p.drawTiledPixmap(rect(), torn);
         if (Theme::dark()) {
@@ -677,6 +678,7 @@ void ICalWindow::buildMenus()
                                         : tr("Mavernix iCal\nDrawn after iCal 4.0 for Mac OS X 10.6");
     info.icon = QApplication::windowIcon();
     info.preferences = [this] { showPrefs(); };
+    info.mountainLion = true;
     addAppMenu(bar, this, info);
 
     auto act = [this](QMenu *m, const QString &id, const QString &text, const QKeySequence &key, auto fn) {

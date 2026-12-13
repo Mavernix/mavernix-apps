@@ -348,10 +348,11 @@ void NotePaper::paintEvent(QPaintEvent *)
         if (py > er.top() && py < height())
             p.drawLine(QPointF(0, py), QPointF(width(), py));
     }
-    // Mountain Lion's torn edge, which only its own installer has: none, until a theme brings it.
-    static const QPixmap torn = Aqua::artPixmap(QStringLiteral("ml-torn"));
-    if (torn.isNull())
-        return;
+    // Mountain Lion's torn-off pages, which only its own installer has; drawn until a theme brings them.
+    static const QPixmap torn = [] {
+        const QPixmap art = Aqua::artPixmap(QStringLiteral("ml-torn"));
+        return art.isNull() ? Aqua::drawnTornEdge(QColor(240, 233, 170), 12) : art;
+    }();
     if (!Theme::dark())
         p.drawTiledPixmap(QRectF(0, 0, width(), torn.deviceIndependentSize().height()), torn);
     else

@@ -3,6 +3,8 @@
 #include "ThemeFolder.h"
 
 #include <QPainter>
+#include <QPolygonF>
+#include <QRandomGenerator>
 #include <QPixmap>
 
 #include <algorithm>
@@ -32,6 +34,62 @@ QImage artImage(const QString &name)
 {
     const QImage big = load(file(name, true));
     return big.isNull() ? load(file(name, false)) : big;
+}
+
+QPixmap drawnTornEdge(const QColor &paper, int height)
+{
+    constexpr int width = 180;
+    constexpr qreal dpr = 2;
+    QImage image(QSize(width, height) * dpr, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    image.setDevicePixelRatio(dpr);
+    QPainter p(&image);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    // The tear: a ragged line around the middle with now and then a deeper tongue
+    // of paper. A fixed seed draws the same edge every time, and it ends where it
+    // starts, so the strip tiles without a seam.
+    QRandomGenerator random(0x7e4a);
+    const qreal middle = height * 0.42;
+    QPolygonF tear;
+    tear << QPointF(0, 0);
+    qreal first = middle;
+    for (qreal x = 0; x < width - 2; x += 1.2 + random.generateDouble() * 2.6) {
+        qreal y = middle + (random.generateDouble() - 0.5) * height * 0.42;
+        if (random.bounded(8) == 0)
+            y += height * (0.2 + random.generateDouble() * 0.25);
+        y = std::clamp(y, 1.5, height - 1.5);
+        if (x == 0)
+            first = y;
+        tear << QPointF(x, y);
+    }
+    tear << QPointF(width, first) << QPointF(width, 0);
+
+    // Its shadow on the page below, then the paper.
+    p.setPen(Qt::NoPen);
+    p.setBrush(QColor(0, 0, 0, 55));
+    p.drawPolygon(tear.translated(0, 1.6));
+    p.setBrush(QColor(0, 0, 0, 45));
+    p.drawPolygon(tear.translated(0, 0.7));
+    QLinearGradient sheet(0, 0, 0, height);
+    sheet.setColorAt(0, paper.darker(112));
+    sheet.setColorAt(1, paper.darker(103));
+    p.setBrush(sheet);
+    p.drawPolygon(tear);
+
+    // The torn fibres catch the light along the edge.
+    p.setBrush(Qt::NoBrush);
+    p.setPen(QPen(paper.lighter(106), 0.7));
+    p.drawPolyline(tear.mid(1, tear.size() - 3));
+
+    // The binding's shade at the top of the paper.
+    p.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+    QLinearGradient shade(0, 0, 0, height * 0.55);
+    shade.setColorAt(0, QColor(0, 0, 0, 70));
+    shade.setColorAt(1, QColor(0, 0, 0, 0));
+    p.fillRect(QRectF(0, 0, width, height), shade);
+    p.end();
+    return QPixmap::fromImage(image);
 }
 
 QPixmap artPixmap(const QString &name)

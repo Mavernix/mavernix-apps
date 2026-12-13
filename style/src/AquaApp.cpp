@@ -66,11 +66,13 @@ QMenu *addAppMenu(QMenuBar *bar, QWidget *window, const AppInfo &info)
     QMenu *look = m->addMenu(QApplication::translate("Aqua", "Design"));
     {
         auto *group = new QActionGroup(look);
-        const struct { int d; const char *label; } items[] = {
-            {int(Design::Mavericks), "Mavericks (10.9)"},
-            {int(Design::Mojave), "Mojave (10.14)"},
-            {-1, "Same as the Desktop"},
-        };
+        struct Item { int d; const char *label; };
+        QList<Item> items;
+        if (info.mountainLion)
+            items.append({int(Design::SnowLeopard), QT_TRANSLATE_NOOP("Aqua", "Mountain Lion (10.8)")});
+        items.append({{int(Design::Mavericks), "Mavericks (10.9)"},
+                      {int(Design::Mojave), "Mojave (10.14)"},
+                      {-1, "Same as the Desktop"}});
         for (const auto &it : items) {
             if (it.d < 0)
                 look->addSeparator();

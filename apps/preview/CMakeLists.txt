@@ -8,4 +8,3 @@ add_executable(mavernix-preview
 mavernix_app(mavernix-preview)
 target_link_libraries(mavernix-preview PRIVATE PkgConfig::POPPLER Qt6::PrintSupport Qt6::Concurrent)
 install(FILES data/mavernix-preview.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/mavernix-preview.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

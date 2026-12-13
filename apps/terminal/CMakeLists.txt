@@ -11,4 +11,3 @@ add_executable(mavernix-terminal
 target_link_libraries(mavernix-terminal PRIVATE PkgConfig::VTERM Qt6::PrintSupport util)
 mavernix_app(mavernix-terminal)
 install(FILES data/mavernix-terminal.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/mavernix-terminal.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

@@ -14,10 +14,10 @@ TextEdit takes its look from the Sea Lion theme, so it looks right with Sea Lion
 """
 
 # Picture attached to the release, from docs/screenshots/.
-# Its own icon, and the icon theme's of this name where the theme has one
-# (a theme imported from an installer has Apple's).
-icon = "mavernix-textedit.svg"
+# Apple's icon from the theme (a theme imported from an installer has it under this
+# name), else the system's icon for this kind of program.
 icon_name = "mavernix-textedit"
+fallback_icon_names = ["accessories-text-editor"]
 
 screenshots = ["textedit.png"]
 

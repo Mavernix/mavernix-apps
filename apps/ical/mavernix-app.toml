@@ -17,9 +17,9 @@ requires_theme = ["sea-lion", "mojave"]
 command = "bin/mavernix-ical"
 desktop_entry = "share/applications/mavernix-ical.desktop"
 
-# Its own icon, and the icon theme's of this name where the theme has one
-# (a theme imported from an installer has Apple's).
-icon = "mavernix-ical.svg"
+# Apple's icon from the theme (a theme imported from an installer has it under this
+# name), else the system's icon for this kind of program.
 icon_name = "mavernix-ical"
+fallback_icon_names = ["office-calendar", "org.gnome.Calendar", "korganizer", "x-office-calendar"]
 
 screenshots = ["ical.png"]
