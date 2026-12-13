@@ -86,11 +86,9 @@ static QPixmap paperTile()
 {
     const bool dark = Theme::dark();
     if (!dark && !mojave()) {
-        QPixmap art(QStringLiteral(":/art/%1-paper@2x.png").arg(lion() ? QStringLiteral("ml") : QStringLiteral("mav")));
-        if (!art.isNull()) {
-            art.setDevicePixelRatio(2);
+        const QPixmap art = Aqua::artPixmap(lion() ? QStringLiteral("ml-paper") : QStringLiteral("mav-paper"));
+        if (!art.isNull())
             return art;
-        }
     }
     const QColor base = mojave() ? (dark ? QColor(40, 40, 42) : QColor(248, 249, 246)) : lion() ? (dark ? QColor(58, 54, 38) : QColor(240, 233, 170)) : dark ? QColor(48, 47, 44) : QColor(241, 239, 226);
     QImage img(128, 128, QImage::Format_RGB32);
@@ -350,13 +348,12 @@ void NotePaper::paintEvent(QPaintEvent *)
         if (py > er.top() && py < height())
             p.drawLine(QPointF(0, py), QPointF(width(), py));
     }
-    static const QPixmap torn = [] {
-        QPixmap pm(QStringLiteral(":/notes/ml-torn@2x.png"));
-        pm.setDevicePixelRatio(2);
-        return pm;
-    }();
+    // Mountain Lion's torn edge, which only its own installer has: none, until a theme brings it.
+    static const QPixmap torn = Aqua::artPixmap(QStringLiteral("ml-torn"));
+    if (torn.isNull())
+        return;
     if (!Theme::dark())
-        p.drawTiledPixmap(QRectF(0, 0, width(), torn.height() / 2.0), torn);
+        p.drawTiledPixmap(QRectF(0, 0, width(), torn.deviceIndependentSize().height()), torn);
     else
     {
         QImage t = torn.toImage();
@@ -365,8 +362,8 @@ void NotePaper::paintEvent(QPaintEvent *)
         tp.fillRect(t.rect(), QColor(30, 28, 22, 170));
         tp.end();
         QPixmap dt = QPixmap::fromImage(t);
-        dt.setDevicePixelRatio(2);
-        p.drawTiledPixmap(QRectF(0, 0, width(), torn.height() / 2.0), dt);
+        dt.setDevicePixelRatio(torn.devicePixelRatio());
+        p.drawTiledPixmap(QRectF(0, 0, width(), torn.deviceIndependentSize().height()), dt);
     }
 }
 
@@ -387,17 +384,21 @@ NotesWindow::NotesWindow()
     if (ml) {
         titleBar()->setBackground(
             [](QPainter &p, const QRectF &r, bool active) {
-                static const QPixmap hide = [] {
-                    QPixmap pm(QStringLiteral(":/notes/ml-leather@2x.png"));
-                    pm.setDevicePixelRatio(2);
-                    return pm;
-                }();
-                const qreal h = hide.height() / 2.0;
-                p.save();
-                p.translate(r.topLeft());
-                p.scale(1, r.height() / h);
-                p.drawTiledPixmap(QRectF(0, 0, r.width(), h), hide);
-                p.restore();
+                // Mountain Lion's leather, which only its own installer has; brown until a theme brings it.
+                static const QPixmap hide = Aqua::artPixmap(QStringLiteral("ml-leather"));
+                if (hide.isNull()) {
+                    QLinearGradient leather(r.topLeft(), r.bottomLeft());
+                    leather.setColorAt(0, QColor(122, 84, 56));
+                    leather.setColorAt(1, QColor(88, 58, 38));
+                    p.fillRect(r, leather);
+                } else {
+                    const qreal h = hide.deviceIndependentSize().height();
+                    p.save();
+                    p.translate(r.topLeft());
+                    p.scale(1, r.height() / h);
+                    p.drawTiledPixmap(QRectF(0, 0, r.width(), h), hide);
+                    p.restore();
+                }
                 if (Theme::dark())
                     p.fillRect(r, QColor(0, 0, 0, 80));
                 if (!active)

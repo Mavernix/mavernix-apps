@@ -4,6 +4,7 @@
 #include "Views.h"
 
 #include "AquaApp.h"
+#include "AquaArt.h"
 #include "AquaPaint.h"
 #include "AquaPopUp.h"
 #include "AquaTheme.h"
@@ -75,11 +76,10 @@ protected:
     }
     void paintEvent(QPaintEvent *) override
     {
-        static const QPixmap torn = [] {
-            QPixmap pm(QStringLiteral(":/ical/ml-torn@2x.png"));
-            pm.setDevicePixelRatio(2);
-            return pm;
-        }();
+        // Mountain Lion's torn edge, which only its own installer has: none, until a theme brings it.
+        static const QPixmap torn = Aqua::artPixmap(QStringLiteral("ml-torn"));
+        if (torn.isNull())
+            return;
         QPainter p(this);
         p.drawTiledPixmap(rect(), torn);
         if (Theme::dark()) {
@@ -609,17 +609,21 @@ void ICalWindow::buildToolbar()
             titleBar()->setToolbarVisible(true);
             titleBar()->setBackground(
                 [](QPainter &p, const QRectF &r, bool active) {
-                    static const QPixmap hide = [] {
-                        QPixmap pm(QStringLiteral(":/ical/ml-leather@2x.png"));
-                        pm.setDevicePixelRatio(2);
-                        return pm;
-                    }();
-                    const qreal h = hide.height() / 2.0;
-                    p.save();
-                    p.translate(r.topLeft());
-                    p.scale(1, r.height() / h);
-                    p.drawTiledPixmap(QRectF(0, 0, r.width(), h), hide);
-                    p.restore();
+                    // The leather Mavericks' Calendar still carries; tan until a theme brings it.
+                    static const QPixmap hide = Aqua::artPixmap(QStringLiteral("ml-leather"));
+                    if (hide.isNull()) {
+                        QLinearGradient leather(r.topLeft(), r.bottomLeft());
+                        leather.setColorAt(0, QColor(214, 180, 124));
+                        leather.setColorAt(1, QColor(184, 148, 96));
+                        p.fillRect(r, leather);
+                    } else {
+                        const qreal h = hide.deviceIndependentSize().height();
+                        p.save();
+                        p.translate(r.topLeft());
+                        p.scale(1, r.height() / h);
+                        p.drawTiledPixmap(QRectF(0, 0, r.width(), h), hide);
+                        p.restore();
+                    }
                     if (Theme::dark())
                         p.fillRect(r, QColor(20, 14, 8, 120));
                     if (!active)
