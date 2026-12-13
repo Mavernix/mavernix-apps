@@ -8,13 +8,18 @@ license = "GPL-3.0-or-later"
 description = """
 Lists the running processes and shows how much processor, memory, disk and network they use, with a graph for each.
 
-It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
+It takes its look from the theme: Sea Lion (Mavericks) or Mojave, light or dark.
 """
 
-# The store leaves the app out until this theme is installed (Mavernix's docs/app-store.md).
-requires_theme = "sea-lion"
+# The store leaves the app out until one of these themes is installed (Mavernix's docs/app-store.md).
+requires_theme = ["sea-lion", "mojave"]
 
 command = "bin/mavernix-activity-monitor"
 desktop_entry = "share/applications/mavernix-activity-monitor.desktop"
+
+# Its own icon, and the icon theme's of this name where the theme has one
+# (a theme imported from an installer has Apple's).
+icon = "mavernix-activity-monitor.svg"
+icon_name = "mavernix-activity-monitor"
 
 screenshots = ["activity-monitor.png"]

@@ -14,12 +14,17 @@ TextEdit takes its look from the Sea Lion theme, so it looks right with Sea Lion
 """
 
 # Picture attached to the release, from docs/screenshots/.
+# Its own icon, and the icon theme's of this name where the theme has one
+# (a theme imported from an installer has Apple's).
+icon = "mavernix-textedit.svg"
+icon_name = "mavernix-textedit"
+
 screenshots = ["textedit.png"]
 
 # Inside the bundle (textedit-x86_64.tar.gz): the program to start, and the
 # desktop entry that puts it in the app grid and the dock.
-# The store leaves the app out until this theme is installed (Mavernix's docs/app-store.md).
-requires_theme = "sea-lion"
+# The store leaves the app out until one of these themes is installed (Mavernix's docs/app-store.md).
+requires_theme = ["sea-lion", "mojave"]
 
 command = "bin/mavernix-textedit"
 desktop_entry = "share/applications/mavernix-textedit.desktop"

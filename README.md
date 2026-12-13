@@ -2,11 +2,11 @@
 
 Mac-style apps for [Mavernix](https://github.com/Mavernix/mavernix). Get them from the App Store, open them, done.
 
-Made for the Sea Lion theme (OS X 10.9) and they take their look and font from it. None of Apple's files are in here.
+Made for the Sea Lion (OS X 10.9) and Mojave (macOS 10.14) themes, and they take their look, pictures and icons from the one you use. None of Apple's files are in here: the Theme Installer cuts them from your own installer, and the apps draw stand-ins and wear their own icons without it.
 
 ## Download
 
-Get them from the App Store: open it, pick an app, install. You need Mavernix with the Sea Lion theme imported. (The store lists them from the Mavernix version after 0.7.1.) The files are on the [releases page](https://github.com/Mavernix/mavernix-apps/releases/latest) too.
+Get them from the App Store: open it, pick an app, install. You need Mavernix with the Sea Lion or the Mojave theme imported. (The store lists them from Mavernix 0.8.0; 0.8.1 brings their pictures and icons.) The files are on the [releases page](https://github.com/Mavernix/mavernix-apps/releases/latest) too.
 
 ## TextEdit
 ![TextEdit](docs/screenshots/textedit.png) ![TextEdit, dark](docs/screenshots/textedit-dark.png)

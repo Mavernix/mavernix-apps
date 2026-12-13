@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f0"/></linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5fa"/><stop offset="1" stop-color="#cdd7e6"/></linearGradient>
+    <radialGradient id="seal" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#5aa0ff"/><stop offset="1" stop-color="#1d5fc9"/></radialGradient>
+  </defs>
+  <ellipse cx="64" cy="118" rx="44" ry="6" fill="#000" opacity="0.18"/>
+  <rect x="10" y="30" width="108" height="76" rx="8" fill="url(#env)" stroke="#8d9bb0" stroke-width="2"/>
+  <path d="M12 102 L54 66 M116 102 L74 66" stroke="#b5c1d3" stroke-width="2"/>
+  <path d="M12 34 L64 74 L116 34" fill="url(#flap)" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="64" cy="72" r="15" fill="url(#seal)" stroke="#164a9c" stroke-width="2"/>
+  <path d="M64 63 a9 9 0 1 0 6 15.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="64" cy="72" r="3.6" fill="none" stroke="#fff" stroke-width="2.4"/>
+  <path d="M67.6 69 V74 a2.6 2.6 0 0 0 5.2 0 V72" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

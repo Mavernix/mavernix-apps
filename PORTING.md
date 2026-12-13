@@ -19,7 +19,9 @@ The apps were written against another fork of Mavernix and drew Apple's pictures
 An app finds the theme's folder through `DESKTOP_SHELL_SETTINGS` (`theme_directory`). It reads:
 
 - the theme's own window buttons, `images/{close,minimize,maximize}-{normal,hover,pressed,inactive,disabled}.png` (already there; Sea Lion Dark has its own set). A fullscreen button the theme lacks is drawn.
-- `images/apps/APP/NAME.png` and `NAME@2x.png`: pictures cut from the installer for one app. The Theme Installer (Mavernix, `APP_PICTURES` in `make_theme.py`) writes what Mavericks' shared art file gives: TextEdit's `align-0..3` and `list`, the `mav-info` and `mav-gear` buttons of Activity Monitor, Font Book's `ml-info` and `mav-info`, Preview's `mav-share`. The rest (toolbar pictures that live in each app's own folder in the installer, such as Activity Monitor's `mav-stop`) still need the installer's file list extended. An app that finds a picture missing draws its own.
+- `images/apps/APP/NAME.png` and `NAME@2x.png`: pictures cut from the installer for one app, by Mavernix's Theme Installer (`APP_PICTURES` in `make_theme.py` for Sea Lion, in `make_mojave_theme.py` for Mojave). Sea Lion brings the `mav-` names and every `ml-` (Mountain Lion design) picture that Mavericks still carries: TextEdit's alignment and list buttons, Activity Monitor's toolbar, Font Book's sidebar, view buttons and font check, Preview's toolbar, Notes' paper and add button, Mail's mailboxes, marks and toolbar, and Calendar's leather (`ical/ml-leather`). Mojave brings the `moj-` names from Mojave's catalogues. An app that finds a picture missing draws its own (`Aqua::artGlyph`, `artPixmap`, `artFile`).
+- Still missing, because only Mountain Lion's own installer has them: the torn paper edge (`ml-torn`) of iCal and Notes, Notes' leather and yellow pad (`notes/ml-leather`, `ml-paper`), Notes' Mountain Lion buttons, and Font Book's Mojave `moj-custom`. Mountain Lion's design draws plain stand-ins for them. iCal's Leopard date icon (`:/ical/blank.png`) is from an icon pack, not an installer, and stays drawn.
+- `share/icons/<theme>/*/apps/mavernix-APP.png`: Apple's icon for each app (`make_icons.py`), which the desktop entries and the store listings (`icon_name`) ask for. Each bundle also installs its own icon (`data/mavernix-APP.svg`, drawn for this repository) under that name in hicolor, the fallback.
 
 ## Qt's private API (fixed for zip; the menus wait)
 
@@ -39,5 +41,5 @@ Decided: this is one repository, and Mavernix's store reads it as its `apps_repo
 ## Open questions
 
 - **Licence and authors.** Settled: TJDownchurch wrote the apps and agreed to GPL-3.0-or-later with attribution (README, each app's `developer`). Source files still lack SPDX headers.
-- **Designs.** The Design menu now offers Mavericks, Mojave and "Same as the Desktop"; the Mountain Lion and Snow Leopard designs and "All Apps…" are gone. The Mojave design is drawn by the apps themselves for now, not read from the Mojave theme.
-- **Offered only with the theme.** A key in `mavernix-app.toml` such as `requires_theme = "sea-lion"` and the store honouring it.
+- **Designs.** The Design menu now offers Mavericks, Mojave and "Same as the Desktop"; the Mountain Lion and Snow Leopard designs and "All Apps…" are gone. The Mojave design takes its pictures from the Mojave theme, the others from Sea Lion; a design whose theme is not the one in use draws stand-ins.
+- **Offered only with the theme.** Done: `requires_theme = ["sea-lion", "mojave"]`, which the store honours from Mavernix 0.8.0.

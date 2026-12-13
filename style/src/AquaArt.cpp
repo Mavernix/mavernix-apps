@@ -23,10 +23,26 @@ static QString file(const QString &name, bool twice)
     return appPicture(Theme::appKey(), name + (twice ? QStringLiteral("@2x") : QString()) + QStringLiteral(".png"));
 }
 
+QString artFile(const QString &name, bool twice)
+{
+    return file(name, twice);
+}
+
 QImage artImage(const QString &name)
 {
     const QImage big = load(file(name, true));
     return big.isNull() ? load(file(name, false)) : big;
+}
+
+QPixmap artPixmap(const QString &name)
+{
+    const QImage big = load(file(name, true));
+    if (!big.isNull()) {
+        QPixmap pixmap = QPixmap::fromImage(big);
+        pixmap.setDevicePixelRatio(2);
+        return pixmap;
+    }
+    return QPixmap::fromImage(load(file(name, false)));
 }
 
 QIcon artIcon(const QString &name)

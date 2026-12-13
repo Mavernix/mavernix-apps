@@ -7,6 +7,7 @@
 #include "Store.h"
 
 #include "AquaApp.h"
+#include "AquaArt.h"
 #include "AquaPaint.h"
 #include "AquaTheme.h"
 #include "AquaWidgets.h"
@@ -588,9 +589,9 @@ static QString shortDate(const QDateTime &d)
 }
 
 namespace {
-Segmented::Glyph artGlyph(const QString &name, Segmented::Glyph drawn)
+Segmented::Glyph mailGlyph(const QString &name, Segmented::Glyph drawn)
 {
-    QImage art(QStringLiteral(":/mail-art/%1%2@2x.png").arg(Theme::mojave() ? QStringLiteral("moj-") : QString(), name));
+    QImage art(Aqua::artFile((Theme::mojave() ? QStringLiteral("moj-") : QString()) + name, true));
     if (art.isNull())
         return drawn;
     art.setDevicePixelRatio(1);
@@ -800,7 +801,7 @@ void junkBoxGlyph(QPainter &p, const QRectF &r, const QColor &c)
 void moveToGlyph(QPainter &p, const QRectF &r, const QColor &c)
 {
     static QImage art = [] {
-        QImage i(QStringLiteral(":/mail-art/moj-tb-move@2x.png"));
+        QImage i(Aqua::artFile(QStringLiteral("moj-tb-move"), true));
         return i.isNull() ? i : i.convertToFormat(QImage::Format_ARGB32_Premultiplied);
     }();
     if (!art.isNull()) {
@@ -987,7 +988,7 @@ void MailWindow::buildToolbarMavericks()
     const bool mojave = Theme::mojave();
     const bool lion = Theme::mountainLion();
     tl->setSpacing(4);
-    group(QStringLiteral("getmail"), {{artGlyph(QStringLiteral("tb-getmail"), envelopeGlyph), tr("Get new mail in all accounts")}}, {[this] { getMail(); }},
+    group(QStringLiteral("getmail"), {{mailGlyph(QStringLiteral("tb-getmail"), envelopeGlyph), tr("Get new mail in all accounts")}}, {[this] { getMail(); }},
           mojave ? 39 : 42);
     group(QStringLiteral("newmessage"), {{composeGlyph, tr("Write a new message")}}, {[this] { newMessage(); }}, mojave ? 40 : 43);
     tl->addSpacing(mojave ? 80 : lion ? 68 : 32);
@@ -998,14 +999,14 @@ void MailWindow::buildToolbarMavericks()
             deleteSelected();
     };
     if (mojave) {
-        group(QStringLiteral("archive"), {{artGlyph(QStringLiteral("tb-archive"), archiveGlyph), tr("Archive")}}, {[this] { archiveMessages(); }}, 40);
-        group(QStringLiteral("delete"), {{trashGlyph, tr("Delete")}, {artGlyph(QStringLiteral("tb-junk"), junkBoxGlyph), tr("Mark as junk")}}, {del, [this] { junkMessages(); }}, 38);
+        group(QStringLiteral("archive"), {{mailGlyph(QStringLiteral("tb-archive"), archiveGlyph), tr("Archive")}}, {[this] { archiveMessages(); }}, 40);
+        group(QStringLiteral("delete"), {{trashGlyph, tr("Delete")}, {mailGlyph(QStringLiteral("tb-junk"), junkBoxGlyph), tr("Mark as junk")}}, {del, [this] { junkMessages(); }}, 38);
     } else {
-        group(QStringLiteral("delete"), {{artGlyph(QStringLiteral("tb-delete"), trashGlyph), tr("Delete")}, {artGlyph(QStringLiteral("tb-junk"), junkGlyph), tr("Mark as junk")}}, {del, [this] { junkMessages(); }}, 40);
+        group(QStringLiteral("delete"), {{mailGlyph(QStringLiteral("tb-delete"), trashGlyph), tr("Delete")}, {mailGlyph(QStringLiteral("tb-junk"), junkGlyph), tr("Mark as junk")}}, {del, [this] { junkMessages(); }}, 40);
     }
-    group(QStringLiteral("reply"), {{artGlyph(QStringLiteral("tb-reply"), replyGlyph), tr("Reply")},
-                                   {artGlyph(QStringLiteral("tb-replyall"), replyAllGlyph), tr("Reply All")},
-                                   {artGlyph(QStringLiteral("tb-forward"), forwardGlyph), tr("Forward")}},
+    group(QStringLiteral("reply"), {{mailGlyph(QStringLiteral("tb-reply"), replyGlyph), tr("Reply")},
+                                   {mailGlyph(QStringLiteral("tb-replyall"), replyAllGlyph), tr("Reply All")},
+                                   {mailGlyph(QStringLiteral("tb-forward"), forwardGlyph), tr("Forward")}},
           {[this] { reply(0); }, [this] { reply(1); }, [this] { reply(2); }}, mojave ? 38 : 38);
     auto *flagMenu = new QMenu(this);
     flagMenu->addAction(tr("Flag"), this, [this] { markMessages("\\Flagged", 1); });
