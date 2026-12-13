@@ -10,7 +10,7 @@ license = "GPL-3.0-or-later"
 description = """
 Rich text, plain text, RTF, Word, OpenDocument and HTML, with a format bar, a ruler with tabs, lists and line numbers.
 
-TextEdit takes its look from the Sea Lion theme: it is offered only while that theme is installed.
+TextEdit takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 # Picture attached to the release, from docs/screenshots/.

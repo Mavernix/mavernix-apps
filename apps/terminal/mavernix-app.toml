@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 description = """
 A terminal with profiles, tabs and the usual keys. It brings libvterm along.
 
-It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 command = "bin/mavernix-terminal"

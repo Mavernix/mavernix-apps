@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 description = """
 Day, week, month and year views, events with alarms (sounded while iCal is open) and calendars from .ics files or web addresses.
 
-It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 command = "bin/mavernix-ical"

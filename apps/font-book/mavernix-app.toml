@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 description = """
 Browse the fonts on your computer, preview them, turn them on and off, install new ones and keep them in collections.
 
-It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 command = "bin/mavernix-font-book"

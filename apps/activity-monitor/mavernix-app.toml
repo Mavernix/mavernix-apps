@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 description = """
 Lists the running processes and shows how much processor, memory, disk and network they use, with a graph for each.
 
-It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 command = "bin/mavernix-activity-monitor"

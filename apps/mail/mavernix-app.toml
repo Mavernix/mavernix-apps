@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 description = """
 Mail for IMAP and SMTP accounts, with unified mailboxes, your own folders, attachments and pictures from the web only when asked. Passwords go to the keyring.
 
-It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 command = "bin/mavernix-mail"

@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 description = """
 Small coloured notes that stay on the desktop. Roll one up with a double-click on its bar; notes can float and be translucent.
 
-It takes its look from the Sea Lion theme, and is offered only while that theme is installed.
+It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
 command = "bin/mavernix-stickies"
