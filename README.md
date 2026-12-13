@@ -6,15 +6,7 @@ Made for the Sea Lion theme (OS X 10.9) and they take their look and font from i
 
 ## Download
 
-All the apps are on the [releases page](https://github.com/Mavernix/mavernix-apps/releases/latest). You need Mavernix with the Sea Lion theme imported.
-
-- **App Store:** open it, pick an app, install. This works on the Mavernix version after 0.7.1.
-- **Any Mavernix right now:**
-  ```sh
-  curl -fsSLO https://github.com/Mavernix/mavernix-apps/releases/latest/download/install.py
-  python3 install.py all        # or one: python3 install.py textedit
-  ```
-  It installs for you only (no sudo, nothing outside `~/.local/share`), checks every download's checksum, and updates when you run it again. Remove one with `python3 install.py --remove textedit`.
+Get them from the App Store: open it, pick an app, install. You need Mavernix with the Sea Lion theme imported. (The store lists them from the Mavernix version after 0.7.1.) The files are on the [releases page](https://github.com/Mavernix/mavernix-apps/releases/latest) too.
 
 ## TextEdit
 ![TextEdit](docs/screenshots/textedit.png) ![TextEdit, dark](docs/screenshots/textedit-dark.png)

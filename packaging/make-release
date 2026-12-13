@@ -6,8 +6,8 @@
 BUNDLES  a folder with one folder for each app, as packaging/make-bundle writes
          them (BUNDLES/textedit/textedit-x86_64.tar.gz, ...)
 VERSION  the release's version, such as 0.2.0 (the tag without its v)
-OUT      where to put the release's files: apps.toml, each bundle, the
-         pictures the listings name, and install.py
+OUT      where to put the release's files: apps.toml, each bundle and the
+         pictures the listings name
 
 Attach everything in OUT to one GitHub release. The format is in Mavernix's
 docs/app-store.md ("Many apps in one repository").
@@ -64,8 +64,6 @@ def main(arguments):
         index.append("\n".join(entry))
 
     (out / "apps.toml").write_text("\n\n".join(index) + "\n")
-    # For people whose Mavernix doesn't list these apps in its store yet (README).
-    shutil.copy(SOURCE / "packaging" / "install.py", out / "install.py")
     print(f"make-release: {len(index)} apps in {out}")
     return 0
 
