@@ -8,3 +8,11 @@ docs/screenshots/mail.png
 docs/screenshots/terminal.png
 docs/screenshots/quicktime.png
 docs/screenshots/preview.png
+docs/screenshots/activity-monitor-dark.png
+docs/screenshots/font-book-dark.png
+docs/screenshots/ical-dark.png
+docs/screenshots/notes-dark.png
+docs/screenshots/preview-dark.png
+docs/screenshots/quicktime-dark.png
+docs/screenshots/terminal-dark.png
+docs/screenshots/textedit-dark.png
