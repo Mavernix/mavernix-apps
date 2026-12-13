@@ -18,5 +18,8 @@ screenshots = ["textedit.png"]
 
 # Inside the bundle (textedit-x86_64.tar.gz): the program to start, and the
 # desktop entry that puts it in the app grid and the dock.
+# The store leaves the app out until this theme is installed (Mavernix's docs/app-store.md).
+requires_theme = "sea-lion"
+
 command = "bin/mavernix-textedit"
 desktop_entry = "share/applications/mavernix-textedit.desktop"

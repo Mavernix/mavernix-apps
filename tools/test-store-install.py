@@ -91,6 +91,18 @@ def main(arguments):
                            XDG_DATA_HOME=str(home / "data"), XDG_CACHE_HOME=str(home / "cache"),
                            XDG_CONFIG_HOME=str(home / "config"))
         failed = 0
+        # The apps ask for the Sea Lion theme: without it the store leaves them out.
+        _, events = run_back_end(backend, environment, "catalog", ORGANISATION, TOPIC, "", REPOSITORY)
+        shown = [app["name"] for app in (events[0] if events else {}).get("apps", [])]
+        if shown:
+            failed += 1
+            print(f"FAILED, offered without the theme they need: {', '.join(shown)}")
+        else:
+            print("without Sea Lion, none is offered")
+        # A stand-in for the imported theme, which the store only looks for.
+        theme = home / "data" / "mavernix" / "themes" / "sea-lion"
+        theme.mkdir(parents=True, exist_ok=True)
+        (theme / "theme.toml").write_text("")
         # What the store window shows: every app, from the apps repository.
         _, events = run_back_end(backend, environment, "catalog", ORGANISATION, TOPIC, "", REPOSITORY)
         catalog = events[0] if events else {}

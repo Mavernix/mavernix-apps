@@ -11,6 +11,9 @@ Plays movies and sounds with a floating controller. With libmpv installed it ope
 It takes its look from the Sea Lion theme, so it looks right with Sea Lion (Mavericks) installed.
 """
 
+# The store leaves the app out until this theme is installed (Mavernix's docs/app-store.md).
+requires_theme = "sea-lion"
+
 command = "bin/mavernix-quicktime"
 desktop_entry = "share/applications/mavernix-quicktime.desktop"
 
