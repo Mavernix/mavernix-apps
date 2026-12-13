@@ -9,3 +9,4 @@ add_executable(mavernix-textedit
 target_link_libraries(mavernix-textedit PRIVATE Qt6::PrintSupport)
 mavernix_app(mavernix-textedit)
 install(FILES data/mavernix-textedit.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/mavernix-textedit.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
